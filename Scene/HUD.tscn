@@ -1,0 +1,353 @@
+[gd_scene load_steps=19 format=3]
+
+[ext_resource type="Script" path="res://Script/HUD.gd" id="1_hud"]
+[ext_resource type="Theme" path="res://Resource/UI/GameTheme.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://Resource/heart.png" id="3_heart"]
+[ext_resource type="Texture2D" path="res://Resource/empty_heart.png" id="4_empty_heart"]
+[ext_resource type="Texture2D" path="res://Resource/NP.png" id="5_np"]
+[ext_resource type="Texture2D" path="res://Resource/empty_NP.png" id="6_empty_np"]
+[ext_resource type="Texture2D" path="res://Resource/Pause.png" id="7_pause"]
+[ext_resource type="PackedScene" path="res://Scene/UI/FloatText.tscn" id="8_float"]
+[ext_resource type="Texture2D" path="res://Resource/vignette.png" id="10_vignette"]
+[ext_resource type="Texture2D" path="res://Resource/UI/PNG/Blue/Default/left.png" id="11_left"]
+[ext_resource type="Texture2D" path="res://Resource/UI/PNG/Blue/Default/right.png" id="12_right"]
+[ext_resource type="Texture2D" path="res://Resource/UI/PNG/Blue/Default/button.png" id="13_button"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_progress_bg"]
+bg_color = Color(0.06, 0.17, 0.32, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.4, 0.78, 1, 0.9)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_progress_fill"]
+bg_color = Color(0.45, 0.86, 1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_touch"]
+texture = ExtResource("13_button")
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_touch_hover"]
+texture = ExtResource("13_button")
+modulate_color = Color(1.1, 1.1, 1.1, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_touch_pressed"]
+texture = ExtResource("13_button")
+modulate_color = Color(0.8, 0.86, 0.94, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBox_touch_empty"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_top_panel"]
+bg_color = Color(0.04, 0.1, 0.19, 0.62)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.35, 0.8, 1, 0.5)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+shadow_color = Color(0, 0, 0, 0.25)
+shadow_size = 6
+shadow_offset = Vector2(0, 3)
+
+[node name="HUD" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_hud")
+heart_full = ExtResource("3_heart")
+heart_empty = ExtResource("4_empty_heart")
+energy_full = ExtResource("5_np")
+energy_empty = ExtResource("6_empty_np")
+float_text_scene = ExtResource("8_float")
+
+[node name="Root" type="Control" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2_theme")
+
+[node name="TopPanel" type="Panel" parent="Root"]
+offset_left = 10.0
+offset_top = 4.0
+offset_right = 638.0
+offset_bottom = 246.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_top_panel")
+
+[node name="HPBar" type="HBoxContainer" parent="Root"]
+offset_left = 20.0
+offset_top = 10.0
+offset_right = 332.0
+offset_bottom = 66.0
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="HP1" type="TextureRect" parent="Root/HPBar"]
+custom_minimum_size = Vector2(56, 56)
+texture_filter = 1
+texture = ExtResource("3_heart")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="HP2" type="TextureRect" parent="Root/HPBar"]
+custom_minimum_size = Vector2(56, 56)
+texture_filter = 1
+texture = ExtResource("3_heart")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="HP3" type="TextureRect" parent="Root/HPBar"]
+custom_minimum_size = Vector2(56, 56)
+texture_filter = 1
+texture = ExtResource("3_heart")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="HP4" type="TextureRect" parent="Root/HPBar"]
+custom_minimum_size = Vector2(56, 56)
+texture_filter = 1
+texture = ExtResource("4_empty_heart")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="HP5" type="TextureRect" parent="Root/HPBar"]
+custom_minimum_size = Vector2(56, 56)
+texture_filter = 1
+texture = ExtResource("4_empty_heart")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="HPValue" type="Label" parent="Root"]
+offset_left = 344.0
+offset_top = 10.0
+offset_right = 474.0
+offset_bottom = 66.0
+theme_override_colors/font_color = Color(1, 0.7, 0.7, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.01, 0.01, 0.95)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 40
+text = "3/5"
+vertical_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="Root"]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_top = 144.0
+offset_right = 200.0
+offset_bottom = 198.0
+theme_override_colors/font_outline_color = Color(0.01, 0.03, 0.08, 0.95)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 46
+text = "000000"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="APSLabel" type="Label" parent="Root"]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_top = 198.0
+offset_right = 200.0
+offset_bottom = 218.0
+theme_override_colors/font_color = Color(0.82, 0.92, 1, 1)
+theme_override_colors/font_outline_color = Color(0.01, 0.03, 0.08, 0.9)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 16
+text = "平均 0.0/秒"
+horizontal_alignment = 1
+
+[node name="ProgressBar" type="ProgressBar" parent="Root"]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -180.0
+offset_top = 222.0
+offset_right = 180.0
+offset_bottom = 240.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBox_progress_bg")
+theme_override_styles/fill = SubResource("StyleBox_progress_fill")
+max_value = 1.0
+show_percentage = false
+
+[node name="PauseButton" type="TextureButton" parent="Root"]
+offset_left = 574.0
+offset_top = 20.0
+offset_right = 626.0
+offset_bottom = 72.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_filter = 1
+texture_normal = ExtResource("7_pause")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="EnergyBar" type="HBoxContainer" parent="Root"]
+offset_left = 20.0
+offset_top = 72.0
+offset_right = 204.0
+offset_bottom = 128.0
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="NP1" type="TextureRect" parent="Root/EnergyBar"]
+custom_minimum_size = Vector2(56, 56)
+texture_filter = 1
+texture = ExtResource("5_np")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="NP2" type="TextureRect" parent="Root/EnergyBar"]
+custom_minimum_size = Vector2(56, 56)
+texture_filter = 1
+texture = ExtResource("6_empty_np")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="NP3" type="TextureRect" parent="Root/EnergyBar"]
+custom_minimum_size = Vector2(56, 56)
+texture_filter = 1
+texture = ExtResource("6_empty_np")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="EnergyValue" type="Label" parent="Root"]
+offset_left = 216.0
+offset_top = 72.0
+offset_right = 330.0
+offset_bottom = 128.0
+theme_override_colors/font_color = Color(0.62, 0.93, 1, 1)
+theme_override_colors/font_outline_color = Color(0.01, 0.06, 0.12, 0.95)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 36
+text = "1/3"
+vertical_alignment = 1
+
+[node name="TouchLeft" type="Button" parent="Root"]
+offset_left = 24.0
+offset_top = 1000.0
+offset_right = 128.0
+offset_bottom = 1104.0
+texture_filter = 1
+focus_mode = 0
+mouse_default_cursor_shape = 2
+icon = ExtResource("11_left")
+expand_icon = true
+theme_override_constants/icon_max_width = 64
+theme_override_styles/normal = SubResource("StyleBox_touch_empty")
+theme_override_styles/hover = SubResource("StyleBox_touch_empty")
+theme_override_styles/pressed = SubResource("StyleBox_touch_empty")
+
+[node name="TouchRight" type="Button" parent="Root"]
+offset_left = 140.0
+offset_top = 1000.0
+offset_right = 244.0
+offset_bottom = 1104.0
+texture_filter = 1
+focus_mode = 0
+mouse_default_cursor_shape = 2
+icon = ExtResource("12_right")
+expand_icon = true
+theme_override_constants/icon_max_width = 64
+theme_override_styles/normal = SubResource("StyleBox_touch_empty")
+theme_override_styles/hover = SubResource("StyleBox_touch_empty")
+theme_override_styles/pressed = SubResource("StyleBox_touch_empty")
+
+[node name="TouchUltimate" type="Button" parent="Root"]
+offset_left = 520.0
+offset_top = 1000.0
+offset_right = 632.0
+offset_bottom = 1112.0
+texture_filter = 1
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.06, 0.18, 0.32, 1)
+theme_override_colors/font_hover_color = Color(0, 0.28, 0.55, 1)
+theme_override_colors/font_pressed_color = Color(0.02, 0.1, 0.2, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBox_touch")
+theme_override_styles/hover = SubResource("StyleBox_touch_hover")
+theme_override_styles/pressed = SubResource("StyleBox_touch_pressed")
+text = "宝具"
+
+[node name="StageHint" type="Label" parent="Root"]
+visible = false
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -248.0
+offset_top = 250.0
+offset_right = -20.0
+offset_bottom = 278.0
+theme_override_colors/font_color = Color(1, 0.84, 0.35, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.05, 0, 0.95)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 20
+text = "难度升级"
+horizontal_alignment = 2
+
+[node name="CountdownLabel" type="Label" parent="Root"]
+visible = false
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -120.0
+offset_right = 250.0
+offset_bottom = 120.0
+theme_override_colors/font_color = Color(0.96, 0.98, 1, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.06, 0.14, 0.9)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 120
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FloatLayer" type="Control" parent="Root"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Vignette" type="TextureRect" parent="Root"]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("10_vignette")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Flash" type="ColorRect" parent="Root"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0)

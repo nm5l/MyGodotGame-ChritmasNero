@@ -1,0 +1,118 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Theme" path="res://Resource/UI/GameTheme.tres" id="1_theme"]
+
+[node name="HelpOverlay" type="CanvasLayer"]
+layer = 35
+visible = false
+
+[node name="Root" type="Control" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+theme = ExtResource("1_theme")
+
+[node name="Dim" type="ColorRect" parent="Root"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0, 0, 0, 0.68)
+
+[node name="Panel" type="Panel" parent="Root"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -430.0
+offset_right = 300.0
+offset_bottom = 430.0
+
+[node name="Title" type="Label" parent="Root/Panel"]
+offset_top = 30.0
+offset_right = 600.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(0.96, 0.98, 1, 1)
+theme_override_font_sizes/font_size = 38
+text = "操作说明"
+horizontal_alignment = 1
+
+[node name="Line1" type="Label" parent="Root/Panel"]
+offset_left = 36.0
+offset_top = 104.0
+offset_right = 564.0
+offset_bottom = 180.0
+theme_override_colors/font_color = Color(0.86, 0.93, 1, 1)
+theme_override_font_sizes/font_size = 21
+text = "← → / A D   左右移动，接住下落的礼物"
+autowrap_mode = 3
+vertical_alignment = 1
+
+[node name="Line2" type="Label" parent="Root/Panel"]
+offset_left = 36.0
+offset_top = 188.0
+offset_right = 564.0
+offset_bottom = 264.0
+theme_override_colors/font_color = Color(0.86, 0.93, 1, 1)
+theme_override_font_sizes/font_size = 21
+text = "SPACE   消耗 1 点能量，释放 6 秒无敌宝具"
+autowrap_mode = 3
+vertical_alignment = 1
+
+[node name="Line3" type="Label" parent="Root/Panel"]
+offset_left = 36.0
+offset_top = 272.0
+offset_right = 564.0
+offset_bottom = 348.0
+theme_override_colors/font_color = Color(0.86, 0.93, 1, 1)
+theme_override_font_sizes/font_size = 21
+text = "ESC / P   暂停 / 继续游戏"
+autowrap_mode = 3
+vertical_alignment = 1
+
+[node name="Line4" type="Label" parent="Root/Panel"]
+offset_left = 36.0
+offset_top = 356.0
+offset_right = 564.0
+offset_bottom = 432.0
+theme_override_colors/font_color = Color(0.86, 0.93, 1, 1)
+theme_override_font_sizes/font_size = 21
+text = "炸弹   扣 1 点生命，生命归零游戏结束"
+autowrap_mode = 3
+vertical_alignment = 1
+
+[node name="Line5" type="Label" parent="Root/Panel"]
+offset_left = 36.0
+offset_top = 440.0
+offset_right = 564.0
+offset_bottom = 516.0
+theme_override_colors/font_color = Color(0.86, 0.93, 1, 1)
+theme_override_font_sizes/font_size = 21
+text = "拾取圣晶石回复 1 点生命，拾取圣杯回复 1 点能量"
+autowrap_mode = 3
+vertical_alignment = 1
+
+[node name="Line6" type="Label" parent="Root/Panel"]
+offset_left = 36.0
+offset_top = 524.0
+offset_right = 564.0
+offset_bottom = 600.0
+theme_override_colors/font_color = Color(0.86, 0.93, 1, 1)
+theme_override_font_sizes/font_size = 21
+text = "阶段目标达成后，下落速度与炸弹率提升"
+autowrap_mode = 3
+vertical_alignment = 1
+
+[node name="BackButton" type="Button" parent="Root/Panel"]
+offset_left = 200.0
+offset_top = 760.0
+offset_right = 400.0
+offset_bottom = 814.0
+mouse_default_cursor_shape = 2
+text = "返回"

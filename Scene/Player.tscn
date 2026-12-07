@@ -1,0 +1,75 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://Script/Player.gd" id="1_player"]
+[ext_resource type="Texture2D" path="res://Resource/0Nero_forward.png" id="2_forward"]
+[ext_resource type="Texture2D" path="res://Resource/1Nero_left.png" id="3_left"]
+[ext_resource type="Texture2D" path="res://Resource/3Nero_right.png" id="4_right"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_forward"]
+atlas = ExtResource("2_forward")
+region = Rect2(225, 220, 450, 460)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_left"]
+atlas = ExtResource("3_left")
+region = Rect2(225, 220, 450, 460)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_right"]
+atlas = ExtResource("4_right")
+region = Rect2(225, 220, 450, 460)
+filter_clip = true
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_player"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_forward")
+}],
+"loop": true,
+"name": &"forward",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_left")
+}],
+"loop": true,
+"name": &"left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_right")
+}],
+"loop": true,
+"name": &"right",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_catch"]
+size = Vector2(120, 70)
+
+[node name="Player" type="Node2D"]
+script = ExtResource("1_player")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -85)
+scale = Vector2(0.37, 0.37)
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_player")
+animation = &"forward"
+
+[node name="Aura" type="Sprite2D" parent="."]
+visible = false
+show_behind_parent = true
+position = Vector2(0, -46)
+scale = Vector2(1.7, 1.7)
+
+[node name="CatchArea" type="Area2D" parent="."]
+collision_layer = 1
+collision_mask = 2
+
+[node name="CatchShape" type="CollisionShape2D" parent="CatchArea"]
+position = Vector2(0, -78)
+shape = SubResource("RectangleShape2D_catch")

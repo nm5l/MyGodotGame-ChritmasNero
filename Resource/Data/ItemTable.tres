@@ -1,0 +1,174 @@
+[gd_resource type="Resource" script_class="ItemTable" format=3 uid="uid://sm1fuhrq61ni"]
+
+[ext_resource type="Script" uid="uid://chwiv1vq3sr3l" path="res://Script/Data/ItemTable.gd" id="1_table"]
+[ext_resource type="Script" uid="uid://odeykyiel0ej" path="res://Script/Data/ItemData.gd" id="2_item"]
+[ext_resource type="Texture2D" uid="uid://cf67y266e87ss" path="res://Resource/item/QP.png" id="3_qp"]
+[ext_resource type="Texture2D" uid="uid://dwccgb1b4g57r" path="res://Resource/item/gift_red.png" id="4_red"]
+[ext_resource type="Texture2D" uid="uid://ceuttkp7nqjoh" path="res://Resource/item/gift_green.png" id="5_green"]
+[ext_resource type="Texture2D" uid="uid://d1ktxw3xllywo" path="res://Resource/item/candy_cane.png" id="6_candy"]
+[ext_resource type="Texture2D" uid="uid://1n8wef2klnqe" path="res://Resource/item/种火.png" id="7_ember"]
+[ext_resource type="Texture2D" uid="uid://6an7fibn2epi" path="res://Resource/item/gold_apple.png" id="8_apple"]
+[ext_resource type="Texture2D" uid="uid://duq5h7qoj6f1g" path="res://Resource/item/Summon_Ticket.png" id="9_ticket"]
+[ext_resource type="Texture2D" uid="uid://bwveqo8dl3hyn" path="res://Resource/item/Saint_Quartz.png" id="10_quartz"]
+[ext_resource type="Texture2D" uid="uid://ciml0bu6rxafs" path="res://Resource/item/bomb.png" id="11_bomb"]
+[ext_resource type="Texture2D" uid="uid://byagfgapfp0fl" path="res://Resource/Holy_Grail.png" id="12_grail"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bomb"]
+atlas = ExtResource("11_bomb")
+region = Rect2(20, 15, 200, 210)
+filter_clip = true
+
+[sub_resource type="Resource" id="ItemData_bomb"]
+script = ExtResource("2_item")
+id = &"bomb"
+display_name = "炸弹"
+texture = SubResource("AtlasTexture_bomb")
+weight = 0.0
+target_size = Vector2(64, 64)
+color = Color(1, 0.35, 0.35, 1)
+is_bomb = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qp"]
+atlas = ExtResource("3_qp")
+region = Rect2(0, 0, 120, 120)
+filter_clip = true
+
+[sub_resource type="Resource" id="ItemData_qp"]
+script = ExtResource("2_item")
+id = &"qp"
+display_name = "QP"
+texture = SubResource("AtlasTexture_qp")
+score = 5
+weight = 24.0
+target_size = Vector2(52, 52)
+color = Color(1, 0.85, 0.35, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_red"]
+atlas = ExtResource("4_red")
+region = Rect2(85, 88, 361.5, 375.25)
+filter_clip = true
+
+[sub_resource type="Resource" id="ItemData_red"]
+script = ExtResource("2_item")
+id = &"gift_red"
+display_name = "红色礼物盒"
+texture = SubResource("AtlasTexture_red")
+score = 10
+weight = 24.0
+target_size = Vector2(72, 72)
+color = Color(1, 0.45, 0.45, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_green"]
+atlas = ExtResource("5_green")
+region = Rect2(72.5, 75.5, 376.75, 425)
+filter_clip = true
+
+[sub_resource type="Resource" id="ItemData_green"]
+script = ExtResource("2_item")
+id = &"gift_green"
+display_name = "绿色礼物盒"
+texture = SubResource("AtlasTexture_green")
+score = 15
+weight = 18.0
+target_size = Vector2(72, 72)
+color = Color(0.55, 1, 0.65, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_candy"]
+atlas = ExtResource("6_candy")
+region = Rect2(25, 70, 394, 319)
+filter_clip = true
+
+[sub_resource type="Resource" id="ItemData_candy"]
+script = ExtResource("2_item")
+id = &"candy_cane"
+display_name = "拐杖糖"
+texture = SubResource("AtlasTexture_candy")
+score = 20
+weight = 14.0
+target_size = Vector2(64, 64)
+color = Color(1, 0.75, 0.88, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ember"]
+atlas = ExtResource("7_ember")
+region = Rect2(0, 0, 109, 115)
+filter_clip = true
+
+[sub_resource type="Resource" id="ItemData_ember"]
+script = ExtResource("2_item")
+id = &"ember"
+display_name = "种火"
+rarity = "uncommon"
+texture = SubResource("AtlasTexture_ember")
+score = 25
+weight = 8.0
+target_size = Vector2(56, 56)
+color = Color(1, 0.7, 0.3, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_apple"]
+atlas = ExtResource("8_apple")
+region = Rect2(0, 0, 99, 99)
+filter_clip = true
+
+[sub_resource type="Resource" id="ItemData_apple"]
+script = ExtResource("2_item")
+id = &"gold_apple"
+display_name = "金苹果"
+rarity = "rare"
+texture = SubResource("AtlasTexture_apple")
+score = 30
+weight = 6.0
+color = Color(1, 0.88, 0.4, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ticket"]
+atlas = ExtResource("9_ticket")
+region = Rect2(0, 0, 122, 96)
+filter_clip = true
+
+[sub_resource type="Resource" id="ItemData_ticket"]
+script = ExtResource("2_item")
+id = &"ticket"
+display_name = "呼符"
+rarity = "rare"
+texture = SubResource("AtlasTexture_ticket")
+score = 50
+weight = 4.0
+target_size = Vector2(64, 50)
+color = Color(0.55, 0.85, 1, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_quartz"]
+atlas = ExtResource("10_quartz")
+region = Rect2(0, 0, 253, 281)
+filter_clip = true
+
+[sub_resource type="Resource" id="ItemData_quartz"]
+script = ExtResource("2_item")
+id = &"saint_quartz"
+display_name = "圣晶石"
+rarity = "epic"
+texture = SubResource("AtlasTexture_quartz")
+weight = 0.0
+target_size = Vector2(58, 64)
+color = Color(1, 0.6, 1, 1)
+heal_hp = 1
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_grail"]
+atlas = ExtResource("12_grail")
+region = Rect2(0, 0, 99, 108)
+filter_clip = true
+
+[sub_resource type="Resource" id="ItemData_grail"]
+script = ExtResource("2_item")
+id = &"holy_grail"
+display_name = "圣杯"
+rarity = "epic"
+texture = SubResource("AtlasTexture_grail")
+weight = 0.0
+target_size = Vector2(58, 64)
+color = Color(1, 0.87, 0.45, 1)
+grant_energy = 1
+
+[resource]
+script = ExtResource("1_table")
+gifts = Array[ExtResource("2_item")]([SubResource("ItemData_qp"), SubResource("ItemData_red"), SubResource("ItemData_green"), SubResource("ItemData_candy"), SubResource("ItemData_ember"), SubResource("ItemData_apple"), SubResource("ItemData_ticket")])
+bomb = SubResource("ItemData_bomb")
+special_drops = Array[ExtResource("2_item")]([SubResource("ItemData_quartz"), SubResource("ItemData_grail")])
